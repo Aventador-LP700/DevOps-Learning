@@ -74,10 +74,15 @@ native SARIF support it does not provide here.
 - No PR metadata is interpolated into shell source and no job receives cloud keys,
   write-capable checkout credentials or organization runner registration tokens.
 
-## Known release limitation
+## Container release decision
 
-The pinned base image previously produced HIGH/CRITICAL findings. The current image
-gate is intentionally allowed to fail visibly until its dependencies are remediated;
-there is no `continue-on-error` to turn that release decision into a pass. Review
-actual runs in the validation record. A successful exercise suite demonstrates
-learning behavior, not production readiness or complete vulnerability coverage.
+The [Bookworm scan](https://github.com/Aventador-LP700/DevOps-Learning/actions/runs/53165639546)
+blocked the previous image. The runtime now uses the official Alpine variant of
+Python 3.15.3 pinned by digest. The same numeric user and group (10001) own the
+report directory. Compose still drops all capabilities and uses a read-only
+root filesystem.
+
+Before tagging a revision, check its [live security workflow](https://github.com/Aventador-LP700/DevOps-Learning/actions/workflows/security.yml)
+as well as core CI. Review the uploaded Trivy report for that commit. Any HIGH
+or CRITICAL vulnerability blocks release. Historical reports in the validation
+record apply only to the image and vulnerability database at the time of each scan.
