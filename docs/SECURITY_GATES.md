@@ -80,7 +80,10 @@ The [Bookworm scan](https://github.com/Aventador-LP700/DevOps-Learning/actions/r
 blocked the previous image. The runtime now uses the official Alpine variant of
 Python 3.15.3 pinned by digest. The same numeric user and group (10001) own the
 report directory. Compose still drops all capabilities and uses a read-only
-root filesystem.
+root filesystem. The build requires patched BusyBox and SQLite packages from
+Alpine's signed stable repository and removes pip and ensurepip. The base
+digest is fixed, while Alpine may supply later patch revisions at build time.
+Use the SBOM from the same build for package-level evidence.
 
 Before tagging a revision, check its [live security workflow](https://github.com/Aventador-LP700/DevOps-Learning/actions/workflows/security.yml)
 as well as core CI. Review the uploaded Trivy report for that commit. Any HIGH
