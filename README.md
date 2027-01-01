@@ -176,7 +176,7 @@ tests/                  Control edge cases and HTTP tests
   This keeps the exercises runnable without privileged runner infrastructure.
 - Evidence distinguishes reproducible teaching fixtures from real infrastructure tests.
 
-Read the [threat model](docs/threat-model.md), [architecture](docs/architecture.md),
+Read the [threat model](docs/threat-model.md), [architecture](docs/pipeline-architecture.md),
 [assessment template](docs/assessment-template.md), and [technical demonstration guide](docs/DEMO_GUIDE.md).
 
 ## Safety and scope

@@ -1,9 +1,8 @@
-# Expanded architecture
+# PipelineProof architecture
 
-The existing repository is PipelineProof in `DevOps-Learning`. This extension
-implements the requested SecureForge-style learning scope without renaming or
-replacing the original project. It retains standard-library Python, the existing
-CLI/report shape, native Bash setup, Docker controls and kind deployment.
+PipelineProof runs 24 local exercises through a shared Python CLI and report
+format. The Kubernetes RBAC exercise runs separately against a local kind
+cluster. Native Bash and Docker use the same assessment code.
 
 ## Architecture images
 
@@ -85,6 +84,6 @@ sequenceDiagram
   T->>E: Observations and pass/fail, never assumed success
 ```
 
-See the [earlier architecture](architecture.md) for original design decisions,
+See the [original pipeline design](pipeline-architecture.md) for original design decisions,
 [operating guide](OPERATING_LABS.md) for commands and
 [security gates](SECURITY_GATES.md) for scan boundaries.
